@@ -1,0 +1,58 @@
+{
+	"name": "focuskeeper",
+	"version": "1.0.0",
+	"description": "Cross-platform desktop application to automatically bring selected browser windows to the foreground",
+	"main": "dist/main/main.js",
+	"type": "module",
+	"author": "FocusKeeper",
+	"license": "MIT",
+	"scripts": {
+		"build": "tsc",
+		"start": "npm run build && electron .",
+		"dev": "tsc && electron .",
+		"pack": "npm run build && electron-builder --dir",
+		"dist": "npm run build && electron-builder",
+		"dist:win": "npm run build && electron-builder --win",
+		"dist:linux": "npm run build && electron-builder --linux"
+	},
+	"build": {
+		"appId": "com.focuskeeper.app",
+		"productName": "FocusKeeper",
+		"directories": {
+			"output": "release"
+		},
+		"files": [
+			"dist/**/*",
+			"package.json"
+		],
+		"win": {
+			"target": [
+				{
+					"target": "nsis",
+					"arch": ["x64"]
+				}
+			],
+			"icon": "build/icon.ico"
+		},
+		"linux": {
+			"target": [
+				{
+					"target": "AppImage",
+					"arch": ["x64"]
+				}
+			],
+			"category": "Utility"
+		},
+		"nsis": {
+			"oneClick": false,
+			"allowToChangeInstallationDirectory": true
+		}
+	},
+	"dependencies": {
+		"electron": "^33.0.0"
+	},
+	"devDependencies": {
+		"electron-builder": "^25.0.0",
+		"typescript": "^5.0.0"
+	}
+}
