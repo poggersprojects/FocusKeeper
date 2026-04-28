@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+	<title>FocusKeeper Settings</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="container">
+		<header>
+			<h1>⚙️ FocusKeeper Settings</h1>
+		</header>
+
+		<main>
+			<!-- Status Section -->
+			<section class="section">
+				<h2>Status</h2>
+				<div class="status-display">
+					<div class="status-item">
+						<span class="label">Scheduler:</span>
+						<span id="schedulerStatus" class="value stopped">Stopped</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Mode:</span>
+						<span id="currentMode" class="value">-</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Interval:</span>
+						<span id="currentInterval" class="value">-</span>
+					</div>
+					<div class="status-item">
+						<span class="label">Focus Count:</span>
+						<span id="focusCount" class="value">0</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- Window Selection Section -->
+			<section class="section">
+				<h2>Browser Windows</h2>
+				<p class="hint">Select windows to focus (Chromium-based browsers)</p>
+				<button id="refreshWindows" class="btn btn-secondary">🔄 Refresh List</button>
+				<div id="windowList" class="window-list">
+					<div class="loading">Loading windows...</div>
+				</div>
+			</section>
+
+			<!-- Mode Selection Section -->
+			<section class="section">
+				<h2>Focus Mode</h2>
+				<div class="mode-selector">
+					<label class="radio-label">
+						<input type="radio" name="mode" value="single" checked>
+						<span class="radio-text">
+							<strong>Single</strong>
+							<span class="description">Focus the first selected window repeatedly</span>
+						</span>
+					</label>
+					<label class="radio-label">
+						<input type="radio" name="mode" value="cycle">
+						<span class="radio-text">
+							<strong>Cycle</strong>
+							<span class="description">Cycle through selected windows in sequence</span>
+						</span>
+					</label>
+				</div>
+			</section>
+
+			<!-- Interval Section -->
+			<section class="section">
+				<h2>Focus Interval</h2>
+				<div class="input-group">
+					<label for="intervalInput">Interval (milliseconds):</label>
+					<input type="number" id="intervalInput" min="1000" max="86400000" value="30000">
+					<span class="hint">Range: 1,000 - 86,400,000 ms (1s to 24h)</span>
+				</div>
+				<div class="preset-buttons">
+					<button class="btn btn-small" data-interval="5000">5s</button>
+					<button class="btn btn-small" data-interval="10000">10s</button>
+					<button class="btn btn-small" data-interval="30000">30s</button>
+					<button class="btn btn-small" data-interval="60000">1m</button>
+					<button class="btn btn-small" data-interval="300000">5m</button>
+					<button class="btn btn-small" data-interval="600000">10m</button>
+				</div>
+			</section>
+
+			<!-- Idle Threshold Section -->
+			<section class="section">
+				<h2>Idle Detection (Optional)</h2>
+				<div class="input-group">
+					<label for="idleInput">Idle threshold (milliseconds):</label>
+					<input type="number" id="idleInput" min="1000" max="86400000" placeholder="Disabled">
+					<span class="hint">Only focus when user is idle longer than this. Leave empty to disable.</span>
+				</div>
+			</section>
+
+			<!-- Control Buttons -->
+			<section class="section controls">
+				<button id="startBtn" class="btn btn-primary">▶ Start Scheduler</button>
+				<button id="stopBtn" class="btn btn-danger" disabled>⏹ Stop Scheduler</button>
+			</section>
+		</main>
+
+		<footer>
+			<p>FocusKeeper v1.0.0 | Press <kbd>Ctrl+Alt+Q</kbd> to exit</p>
+		</footer>
+	</div>
+
+	<script src="app.js"></script>
+</body>
+</html>
